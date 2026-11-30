@@ -47,11 +47,15 @@ export const Header: React.FC<HeaderProps> = () => {
         scrolled ? 'py-3' : 'py-5'
       }`}
     >
-      {/* Soft top edge backdrop fade */}
+      {/* Progressive top-to-bottom background blur & gradient fade */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-24 transition-opacity duration-300 bg-gradient-to-b from-[#050507]/90 via-[#050507]/50 to-transparent ${
-          scrolled ? 'opacity-100' : 'opacity-70'
+        className="pointer-events-none absolute inset-x-0 top-0 -bottom-10 z-0 backdrop-blur-lg bg-gradient-to-b from-[#050507]/85 via-[#050507]/45 to-transparent [mask-image:linear-gradient(to_bottom,black_0%,black_40%,rgba(0,0,0,0.6)_68%,rgba(0,0,0,0.2)_86%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_40%,rgba(0,0,0,0.6)_68%,rgba(0,0,0,0.2)_86%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-24 z-0 backdrop-blur-2xl transition-opacity duration-300 [mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.9)_42%,rgba(0,0,0,0.4)_74%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.9)_42%,rgba(0,0,0,0.4)_74%,transparent_100%)] ${
+          scrolled ? 'opacity-100' : 'opacity-80'
         }`}
       />
 

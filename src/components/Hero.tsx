@@ -33,9 +33,9 @@ export const Hero: React.FC<HeroProps> = () => {
 
             <EditorialReveal immediate delay={0.1} yOffset={16} duration={0.6}>
               <h1 className="text-[clamp(2.35rem,5vw,4.1rem)] font-semibold tracking-[-0.035em] text-[#F5F5F7] leading-[1.06] mb-6 max-w-2xl [text-wrap:balance]">
-                Your Complex Workflows,{' '}
+                Where Product Strategy{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-b from-[#F5F5F7] via-[#F5F5F7] to-[#8E8E93]">
-                  Designed for Effortless Clarity.
+                  Meets Meaningful Experiences.
                 </span>
               </h1>
             </EditorialReveal>
