@@ -7,16 +7,15 @@ import { InteractiveSystemMockup } from './InteractiveSystemMockup';
 import { EditorialReveal, EDITORIAL_EASE } from './MotionPrimitives';
 import { Project } from '../types';
 
-// Responsive sticky top offsets: compact 4px step on mobile, 10px cascade on desktop
 const STICKY_TOP_CLASSES = [
-  'top-[4.25rem] lg:top-[4.75rem]',
-  'top-[4.5rem] lg:top-[5.375rem]',
-  'top-[4.75rem] lg:top-[6rem]',
-  'top-[5rem] lg:top-[6.625rem]',
-  'top-[5.25rem] lg:top-[7.25rem]',
-  'top-[5.5rem] lg:top-[7.875rem]',
-  'top-[5.75rem] lg:top-[8.5rem]',
-  'top-[6rem] lg:top-[9.125rem]',
+  'top-[4.5rem] lg:top-[5rem]',
+  'top-[4.75rem] lg:top-[5.625rem]',
+  'top-[5rem] lg:top-[6.25rem]',
+  'top-[5.25rem] lg:top-[6.875rem]',
+  'top-[5.5rem] lg:top-[7.5rem]',
+  'top-[5.75rem] lg:top-[8.125rem]',
+  'top-[6rem] lg:top-[8.75rem]',
+  'top-[6.25rem] lg:top-[9.375rem]',
 ];
 
 interface StackedProjectCardProps {
@@ -37,16 +36,15 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
 
   const isLast = index === total - 1;
-  const targetScale = isLast ? 1 : 1 - (total - 1 - index) * 0.02;
+  const targetScale = isLast ? 1 : 1 - (total - 1 - index) * 0.018;
 
-  // Drive scale and depth shading precisely as the NEXT card approaches and overlaps this card
   const { scrollYProgress } = useScroll({
     target: nextCardRef ?? cardRef,
-    offset: ['start end', 'start 84px'],
+    offset: ['start end', 'start 88px'],
   });
 
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
-  const shadeOpacity = useTransform(scrollYProgress, [0, 1], [0, isLast ? 0 : 0.34]);
+  const shadeOpacity = useTransform(scrollYProgress, [0, 1], [0, isLast ? 0 : 0.36]);
 
   const stickyTopClass =
     STICKY_TOP_CLASSES[index] ?? STICKY_TOP_CLASSES[STICKY_TOP_CLASSES.length - 1];
@@ -57,121 +55,92 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
       className={`${
         mobilePreviewOpen ? 'relative lg:sticky' : 'sticky'
       } ${stickyTopClass} pb-4 sm:pb-6 lg:pb-10 last:pb-0`}
-      style={{
-        zIndex: index + 1,
-      }}
+      style={{ zIndex: index + 1 }}
     >
       <motion.article
         style={{ scale }}
-        className="group relative origin-top bg-[#12141A] rounded-2xl border border-white/10 overflow-hidden hover:border-indigo-500/40 transition-colors duration-300 shadow-[0_-12px_40px_rgba(0,0,0,0.72)]"
+        className="group relative origin-top bg-[#0E1015] rounded-[26px] border border-white/[0.09] hover:border-white/[0.18] overflow-hidden transition-colors duration-300 shadow-[0_-16px_48px_rgba(0,0,0,0.78)]"
       >
         {/* Subtle depth darkening overlay as the next card overlaps */}
         <motion.div
           style={{ opacity: shadeOpacity }}
-          className="absolute inset-0 bg-[#0B0D0E] pointer-events-none z-20"
+          className="absolute inset-0 bg-[#050507] pointer-events-none z-20"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 p-4 sm:p-6 lg:p-8 items-center">
-          {/* Project Information */}
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 p-5 sm:p-7 lg:p-9 items-center">
+          {/* Project Details */}
           <div className="lg:col-span-6 min-w-0 flex flex-col justify-between h-full">
             <div>
-              {/* Index & Category (unboxed editorial metadata) */}
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2 sm:mb-3 text-[11px] sm:text-xs font-mono text-gray-400">
-                <span className="text-indigo-400 font-bold">0{index + 1}</span>
-                <span aria-hidden="true">·</span>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-3 text-xs font-mono text-[#A1A1A6]">
+                <span className="text-[#0A84FF] font-medium">0{index + 1}</span>
+                <span aria-hidden="true" className="text-[#6E6E73]">·</span>
                 <span>{project.industry}</span>
-                <span aria-hidden="true">·</span>
-                <span className="text-gray-300">{project.category}</span>
+                <span aria-hidden="true" className="text-[#6E6E73]">·</span>
+                <span className="text-[#D1D1D6]">{project.category}</span>
               </div>
 
-              {/* Title */}
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-2 sm:mb-2.5 group-hover:text-indigo-300 transition-colors leading-snug">
+              <h3 className="text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#F5F5F7] mb-3 group-hover:text-white transition-colors leading-[1.18]">
                 {project.title}
               </h3>
 
-              {/* Project Overview */}
-              <p className="text-xs sm:text-base text-gray-300 leading-relaxed mb-3.5 sm:mb-4 font-normal">
+              <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed mb-5 font-normal max-w-[50ch]">
                 {project.description}
               </p>
 
-              {/* What I Worked On / Contribution Note */}
+              {/* Key Contributions */}
               {project.contributions.length > 0 ? (
-                <div className="mb-3.5 sm:mb-5 rounded-xl bg-gradient-to-b from-[#171B24]/95 to-[#0C0E13]/95 border border-indigo-400/20 p-3 sm:p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group-hover:border-indigo-400/35 transition-colors duration-300">
-                  <div className="flex items-center gap-2.5 sm:gap-3 mb-2 sm:mb-3">
-                    <span className="text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-[0.12em] text-indigo-300 shrink-0">
-                      What I worked on
-                    </span>
-                    <div
-                      aria-hidden="true"
-                      className="h-px flex-1 bg-gradient-to-r from-indigo-400/35 via-white/10 to-transparent"
-                    />
-                    <span className="text-[10px] sm:text-[11px] font-mono text-gray-400 tabular-nums shrink-0">
-                      {String(project.contributions.length).padStart(2, '0')} Scope
-                    </span>
-                  </div>
-                  <ul className="grid grid-cols-2 gap-1.5 sm:gap-2">
-                    {project.contributions.map((item, itemIdx) => {
-                      const isOddTrailing =
-                        project.contributions.length % 2 === 1 &&
-                        itemIdx === project.contributions.length - 1;
-                      return (
-                        <li
-                          key={item}
-                          className={`min-w-0 flex items-start gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg bg-[#0B0D0E]/75 border border-white/[0.07] hover:border-indigo-400/30 hover:bg-[#131722] transition-colors ${
-                            isOddTrailing ? 'col-span-2' : ''
-                          }`}
-                        >
-                          <span className="text-[9px] sm:text-[10px] font-mono font-semibold text-indigo-400/90 tabular-nums pt-0.5 shrink-0">
-                            {String(itemIdx + 1).padStart(2, '0')}
-                          </span>
-                          <span className="text-[11px] sm:text-xs text-gray-100 font-medium leading-snug break-words">
-                            {item}
-                          </span>
-                        </li>
-                      );
-                    })}
+                <div className="mb-5">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#6E6E73] block mb-2.5">
+                    Key Contributions
+                  </span>
+                  <ul className="flex flex-wrap gap-2">
+                    {project.contributions.map((item) => (
+                      <li
+                        key={item}
+                        className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-[#D1D1D6] leading-snug"
+                      >
+                        {item}
+                      </li>
+                    ))}
                   </ul>
                 </div>
               ) : (
                 project.contributionNote && (
-                  <div className="mb-3.5 sm:mb-5 rounded-xl bg-gradient-to-b from-[#171B24]/95 to-[#0C0E13]/95 border border-indigo-400/20 p-3 sm:p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-xs text-gray-200">
-                    <span className="text-[11px] font-mono font-medium uppercase tracking-[0.12em] text-indigo-300 block mb-1.5">
-                      Project contribution
+                  <div className="mb-5 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-xs text-[#D1D1D6]">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#6E6E73] block mb-1.5">
+                      Project Contribution
                     </span>
-                    <p>{project.contributionNote}</p>
+                    <p className="leading-relaxed">{project.contributionNote}</p>
                   </div>
                 )
               )}
             </div>
 
             <div>
-              {/* Design Focus */}
-              <div className="py-2.5 sm:py-3 border-t border-white/10 mb-3 sm:mb-4">
-                <span className="text-[10px] sm:text-[11px] font-mono text-gray-400 block mb-0.5 sm:mb-1">
-                  Design focus
+              <div className="py-3.5 border-t border-white/[0.08] mb-4">
+                <span className="text-[11px] font-mono text-[#6E6E73] block mb-1">
+                  Outcome & Focus
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-gray-200 leading-snug block">
+                <span className="text-xs sm:text-sm font-medium text-[#D1D1D6] leading-snug block">
                   {project.designFocus}
                 </span>
               </div>
 
-              {/* Actions */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/30 rounded-xl transition-all duration-200 group-hover:shadow-lg group-hover:shadow-indigo-600/25 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#0A84FF] hover:bg-[#409CFF] rounded-full transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0"
                 >
-                  <span>View Case Study</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-indigo-200" />
+                  <span>Read Case Study</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
 
-                {/* Mobile Interactive UI Preview Toggle so collapsed cards fit inside mobile viewports */}
                 <button
                   type="button"
                   onClick={() => setMobilePreviewOpen((prev) => !prev)}
                   aria-expanded={mobilePreviewOpen}
-                  className="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono font-medium text-indigo-300 bg-[#0B0D0E] hover:bg-[#16191E] border border-indigo-500/25 rounded-xl transition-colors whitespace-nowrap shrink-0"
+                  className="lg:hidden inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#F5F5F7] bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] rounded-full transition-colors whitespace-nowrap shrink-0"
                 >
                   {mobilePreviewOpen ? (
                     <>
@@ -181,7 +150,7 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
                   ) : (
                     <>
                       <Monitor className="w-3.5 h-3.5" />
-                      <span>Live UI</span>
+                      <span>Interactive UI</span>
                     </>
                   )}
                 </button>
@@ -189,7 +158,7 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
             </div>
           </div>
 
-          {/* Mobile Expandable Interactive UI Mockup */}
+          {/* Mobile Expandable Interactive UI Preview */}
           <AnimatePresence initial={false}>
             {mobilePreviewOpen && (
               <motion.div
@@ -199,16 +168,16 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
                 transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
                 className="lg:hidden min-w-0 overflow-hidden"
               >
-                <div className="pt-1 rounded-xl overflow-hidden">
+                <div className="pt-1 rounded-2xl overflow-hidden">
                   <InteractiveSystemMockup type={project.visualType} />
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Desktop Project Visual Interactive Mockup */}
+          {/* Desktop Interactive UI Preview */}
           <div className="hidden lg:block lg:col-span-6 min-w-0">
-            <div className="relative rounded-xl overflow-hidden transform group-hover:scale-[1.01] transition-transform duration-300">
+            <div className="relative rounded-2xl overflow-hidden transform group-hover:scale-[1.01] transition-transform duration-300 ease-out">
               <InteractiveSystemMockup type={project.visualType} />
             </div>
           </div>
@@ -224,25 +193,22 @@ export const SelectedWork: React.FC = () => {
   );
 
   return (
-    <section id="selected-work" className="py-20 sm:py-24 md:py-32 bg-[#0F1115] relative border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-10 sm:mb-14">
+    <section id="selected-work" className="py-24 md:py-36 bg-[#090A0D] relative border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="mb-12 sm:mb-16">
           <EditorialReveal className="max-w-3xl">
-            <p className="text-xs font-mono text-indigo-400 tracking-wide mb-3">
-              Selected Projects
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
+              Selected Work
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-4 [text-wrap:balance]">
-              Transforming complex operations into clear product experiences.
+            <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] leading-[1.12] mb-4 [text-wrap:balance]">
+              See how complex operations become clear, dependable products.
             </h2>
-            <p className="text-base sm:text-lg text-gray-300 font-normal leading-relaxed">
-              Seven enterprise SaaS, logistics, facility, marketplace, and creative product engagements across the complete design lifecycle.
+            <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[54ch]">
+              Explore seven production engagements across enterprise SaaS, logistics, facility operations, marketplaces, and digital storytelling—each with an interactive interface preview.
             </p>
           </EditorialReveal>
         </div>
 
-        {/* Sticky Stacked Case Study Deck */}
         <div className="relative space-y-6 sm:space-y-10 lg:space-y-14">
           {PROJECTS.map((project, index) => (
             <StackedProjectCard
@@ -255,7 +221,6 @@ export const SelectedWork: React.FC = () => {
             />
           ))}
         </div>
-
       </div>
     </section>
   );

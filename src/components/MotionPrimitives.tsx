@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion, type HTMLMotionProps } from 'framer-motion';
 
-// Refined editorial deceleration curve (ease-out expo/quint hybrid)
+// Apple-inspired natural deceleration curve
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export const EDITORIAL_VIEWPORT = {
   once: true,
-  amount: 0.15,
+  amount: 0.12,
 } as const;
 
 interface EditorialRevealProps extends HTMLMotionProps<'div'> {
@@ -18,13 +18,13 @@ interface EditorialRevealProps extends HTMLMotionProps<'div'> {
 }
 
 /**
- * Subtle editorial reveal for section headings, subcopy, and standalone blocks.
+ * Restrained editorial reveal for section headings, copy, and focal blocks.
  */
 export const EditorialReveal: React.FC<EditorialRevealProps> = ({
   children,
   delay = 0,
-  yOffset = 18,
-  duration = 0.6,
+  yOffset = 16,
+  duration = 0.56,
   immediate = false,
   className = '',
   ...props
@@ -72,12 +72,12 @@ interface EditorialStaggerProps extends HTMLMotionProps<'div'> {
 }
 
 /**
- * Coordinates subtle staggered reveals across card grids and feature lists.
+ * Coordinates subtle staggered reveals across related items.
  */
 export const EditorialStaggerGroup: React.FC<EditorialStaggerProps> = ({
   children,
-  staggerDelay = 0.08,
-  delayChildren = 0.05,
+  staggerDelay = 0.06,
+  delayChildren = 0.04,
   className = '',
   ...props
 }) => {
@@ -110,7 +110,7 @@ interface EditorialStaggerItemProps extends HTMLMotionProps<'div'> {
 
 export const EditorialStaggerItem: React.FC<EditorialStaggerItemProps> = ({
   children,
-  yOffset = 20,
+  yOffset = 16,
   className = '',
   ...props
 }) => {
@@ -122,7 +122,7 @@ export const EditorialStaggerItem: React.FC<EditorialStaggerItemProps> = ({
           opacity: 1,
           y: 0,
           transition: {
-            duration: 0.55,
+            duration: 0.5,
             ease: EDITORIAL_EASE,
           },
         },

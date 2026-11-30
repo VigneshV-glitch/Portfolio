@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Send, CheckCircle, Sparkles } from 'lucide-react';
+import { X, Send, CheckCircle2 } from 'lucide-react';
 import { InquiryFormData } from '../types';
 
 interface ContactModalProps {
@@ -35,13 +35,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[#12141A] rounded-2xl border border-white/10 p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
-        
-        {/* Close Button */}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    >
+      <div className="relative w-full max-w-2xl glass-surface rounded-[28px] p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-full text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF]"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
@@ -49,49 +53,51 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
         {submitted ? (
           <div className="py-12 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto mb-4">
-              <CheckCircle className="w-8 h-8" />
+            <div className="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center justify-center mx-auto mb-4">
+              <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h3 className="text-2xl font-bold text-white">Inquiry Received</h3>
-            <p className="text-sm text-gray-300 max-w-md mx-auto leading-relaxed">
-              Thank you for reaching out, <strong className="text-white">{formData.name}</strong>. I have received your project details regarding <strong className="text-indigo-300">{formData.projectType}</strong> and will get back to you shortly.
+            <h3 id="contact-modal-title" className="text-2xl font-semibold text-[#F5F5F7]">
+              Inquiry Received
+            </h3>
+            <p className="text-sm text-[#A1A1A6] max-w-md mx-auto leading-relaxed">
+              Thank you for reaching out, <strong className="text-[#F5F5F7]">{formData.name}</strong>. I have received your details regarding <strong className="text-[#0A84FF]">{formData.projectType}</strong> and will follow up shortly.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSubmitted(false);
                 onClose();
               }}
-              className="mt-6 px-6 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-colors"
+              className="mt-6 px-6 py-2.5 text-sm font-medium text-white bg-[#0A84FF] hover:bg-[#409CFF] rounded-full transition-colors"
             >
               Done
             </button>
           </div>
         ) : (
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-mono mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Project Inquiry</span>
-            </div>
-
-            <h3 className="text-2xl font-bold text-white mb-2">Let's Talk</h3>
-            <p className="text-sm text-gray-300 mb-6">
-              Have a complex product challenge? Fill in the details below to discuss collaboration.
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-2">
+              Project Inquiry
+            </p>
+            <h3 id="contact-modal-title" className="text-2xl font-semibold text-[#F5F5F7] mb-2">
+              Let's Talk
+            </h3>
+            <p className="text-sm text-[#A1A1A6] mb-6">
+              Share a few details about your product or team, and let's explore how we can work together.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs font-mono">
-              {/* Project Type */}
+            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block text-gray-300 mb-2 font-semibold">Project Domain / Scope</label>
+                <label className="block text-[#D1D1D6] mb-2 font-medium">Project Domain / Scope</label>
                 <div className="flex flex-wrap gap-2">
                   {projectTypes.map((pt) => (
                     <button
                       type="button"
                       key={pt}
                       onClick={() => setFormData({ ...formData, projectType: pt })}
-                      className={`px-3 py-1.5 rounded-lg border text-left transition-all text-xs font-mono ${
+                      className={`px-3.5 py-1.5 rounded-full border text-left transition-all text-xs ${
                         formData.projectType === pt
-                          ? 'bg-indigo-600 text-white border-indigo-400 font-semibold'
-                          : 'bg-[#16191E] text-gray-400 border-white/10 hover:border-white/20'
+                          ? 'bg-[#0A84FF] text-white border-[#0A84FF] font-medium'
+                          : 'bg-white/[0.04] text-[#A1A1A6] border-white/[0.1] hover:border-white/[0.2] hover:text-[#F5F5F7]'
                       }`}
                     >
                       {pt}
@@ -100,83 +106,71 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 </div>
               </div>
 
-              {/* Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-300 mb-1">Your Name *</label>
+                  <label htmlFor="modal-name" className="block text-[#D1D1D6] mb-1.5 font-medium">
+                    Your Name
+                  </label>
                   <input
+                    id="modal-name"
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Alex Morgan"
-                    className="w-full bg-[#16191E] border border-white/10 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs"
+                    placeholder="Alex Morgan"
+                    className="w-full px-3.5 py-2.5 bg-[#050507]/80 border border-white/[0.1] rounded-xl text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-[#0A84FF] transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-300 mb-1">Work Email *</label>
+                  <label htmlFor="modal-email" className="block text-[#D1D1D6] mb-1.5 font-medium">
+                    Work Email
+                  </label>
                   <input
+                    id="modal-email"
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@company.com"
-                    className="w-full bg-[#16191E] border border-white/10 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs"
+                    className="w-full px-3.5 py-2.5 bg-[#050507]/80 border border-white/[0.1] rounded-xl text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-[#0A84FF] transition-colors"
                   />
                 </div>
               </div>
 
-              {/* Company & Timeline */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-gray-300 mb-1">Company / Organization</label>
-                  <input
-                    type="text"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="e.g. Milestone Logistics"
-                    className="w-full bg-[#16191E] border border-white/10 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block text-gray-300 mb-1">Target Timeline</label>
-                  <select
-                    value={formData.timeline}
-                    onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                    className="w-full bg-[#16191E] border border-white/10 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs"
-                  >
-                    <option>Immediate (Within 2 weeks)</option>
-                    <option>Within 1-3 months</option>
-                    <option>Flexible / Planning phase</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Message */}
               <div>
-                <label className="block text-gray-300 mb-1">Project Summary / Requirements *</label>
+                <label htmlFor="modal-message" className="block text-[#D1D1D6] mb-1.5 font-medium">
+                  Project Context & Goals
+                </label>
                 <textarea
+                  id="modal-message"
                   required
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Describe the operational challenge, user workflows, or core product goals..."
-                  className="w-full bg-[#16191E] border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-indigo-500 text-xs font-sans"
+                  placeholder="Tell me about your product, current bottlenecks, and what you're aiming to ship..."
+                  className="w-full px-3.5 py-2.5 bg-[#050507]/80 border border-white/[0.1] rounded-xl text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-[#0A84FF] transition-colors resize-none"
                 />
               </div>
 
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/30 transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20"
-              >
-                <span>Send Project Inquiry</span>
-                <Send className="w-4 h-4" />
-              </button>
+              <div className="pt-2 flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-5 py-2.5 rounded-full text-xs font-medium text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-white/[0.06] transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-medium text-white bg-[#0A84FF] hover:bg-[#409CFF] transition-colors"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Send Inquiry</span>
+                </button>
+              </div>
             </form>
           </div>
         )}
-
       </div>
     </div>
   );

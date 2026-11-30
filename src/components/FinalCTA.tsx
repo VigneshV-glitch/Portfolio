@@ -10,42 +10,38 @@ interface FinalCTAProps {
 
 export const FinalCTA: React.FC<FinalCTAProps> = () => {
   return (
-    <section className="py-28 md:py-36 bg-[#0B0D0E] relative border-t border-white/5 overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-indigo-600/10 blur-[120px] rounded-full pointer-events-none" />
+    <section className="py-28 md:py-40 bg-[#050507] relative border-t border-white/[0.06] overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[280px] bg-[radial-gradient(ellipse_at_center,rgba(10,132,255,0.12)_0%,rgba(10,132,255,0)_70%)] blur-2xl"
+      />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center relative z-10">
         <EditorialReveal>
-          <p className="text-xs font-mono text-indigo-400 tracking-wide mb-4">
-            Contact CTA
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-5">
+            Next Step
           </p>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.12] [text-wrap:balance]">
-            Let's Build Something Meaningful.
+          <h2 className="text-[clamp(2.1rem,4.5vw,3.6rem)] font-semibold tracking-[-0.035em] text-[#F5F5F7] mb-6 leading-[1.08] [text-wrap:balance]">
+            Let's build what your users need next.
           </h2>
 
-          <p className="text-base sm:text-lg text-gray-300 font-normal mb-3 max-w-2xl mx-auto leading-relaxed">
-            Have a product idea, a complex workflow or a digital experience that needs a better design approach?
-          </p>
-
-          <p className="text-base sm:text-xl text-indigo-200 font-medium mb-10 max-w-2xl mx-auto leading-relaxed">
-            Let's connect and turn your vision into a thoughtful, functional and user-centered product.
+          <p className="text-base sm:text-[18px] text-[#A1A1A6] font-normal mb-10 max-w-[50ch] mx-auto leading-[1.6]">
+            Have a product roadmap, a complex operational workflow, or an interface that needs sharper clarity? Let's turn it into something your team is proud to ship.
           </p>
         </EditorialReveal>
 
-        <EditorialReveal delay={0.1} yOffset={12} className="flex items-center justify-center">
+        <EditorialReveal delay={0.08} yOffset={10} className="flex items-center justify-center">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 px-8 py-4 text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/30 rounded-xl transition-all duration-200 shadow-2xl shadow-indigo-600/30 hover:shadow-indigo-500/40 active:scale-95 whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-2.5 px-8 py-4 text-sm sm:text-base font-medium text-white bg-[#0A84FF] hover:bg-[#409CFF] rounded-full transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507] whitespace-nowrap shrink-0"
           >
-            <span>Let's Talk</span>
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 text-indigo-200" />
+            <span>Start a Conversation</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         </EditorialReveal>
-
       </div>
     </section>
   );

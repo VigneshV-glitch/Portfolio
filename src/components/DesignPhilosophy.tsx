@@ -1,82 +1,97 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PROCESS_STEPS } from '../data/portfolioData';
-import { CheckCircle, Search, Users, GitMerge, Layers, PlaySquare, Code2 } from 'lucide-react';
+import { CheckCircle2, Search, Users, GitMerge, Layers, PlaySquare, Code2 } from 'lucide-react';
 import { EditorialReveal, EDITORIAL_EASE } from './MotionPrimitives';
 
 const stepIcons = [
-  <Search className="w-4 h-4 text-indigo-400" />,
-  <Users className="w-4 h-4 text-indigo-400" />,
-  <GitMerge className="w-4 h-4 text-indigo-400" />,
-  <Layers className="w-4 h-4 text-indigo-400" />,
-  <PlaySquare className="w-4 h-4 text-indigo-400" />,
-  <Code2 className="w-4 h-4 text-indigo-400" />,
+  <Search className="w-4 h-4" />,
+  <Users className="w-4 h-4" />,
+  <GitMerge className="w-4 h-4" />,
+  <Layers className="w-4 h-4" />,
+  <PlaySquare className="w-4 h-4" />,
+  <Code2 className="w-4 h-4" />,
 ];
 
 export const DesignPhilosophy: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
-
   const currentStep = PROCESS_STEPS[activeStep];
 
   return (
-    <section id="process" className="py-24 md:py-32 bg-[#0B0D0E] relative border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Editorial Heading Box */}
-        <EditorialReveal className="max-w-4xl mb-14">
-          <p className="text-xs font-mono text-indigo-400 tracking-wide mb-3">
-            My Design Process
+    <section id="process" className="py-24 md:py-36 bg-[#050507] relative border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <EditorialReveal className="max-w-3xl mb-14">
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
+            How We Work Together
           </p>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 leading-tight [text-wrap:balance]">
-            From requirements to reality
+          <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-4 leading-[1.12] [text-wrap:balance]">
+            From your requirements to a shipped product.
           </h2>
 
-          <p className="text-base sm:text-lg text-gray-300 font-normal leading-relaxed max-w-2xl">
-            A structured, repeatable workflow connecting business discovery, UX architecture, design systems, and developer collaboration across every engagement.
+          <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[54ch]">
+            A transparent, repeatable six-stage workflow that keeps stakeholders aligned, reduces ambiguity, and gives engineering clear direction at every milestone.
           </p>
         </EditorialReveal>
 
-        {/* Process Flow Diagram */}
-        <EditorialReveal delay={0.08} className="mb-10">
+        {/* Interactive Stage Selector */}
+        <EditorialReveal delay={0.06} className="mb-8">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono tracking-wide text-gray-400">
-              End-to-End Delivery Workflow
+            <span className="text-xs font-medium text-[#A1A1A6]">
+              Select a stage to inspect deliverables
             </span>
-            <span className="text-xs font-mono text-indigo-400 tabular-nums">
-              Step 0{activeStep + 1} of 0{PROCESS_STEPS.length}
+            <span className="text-xs font-mono text-[#0A84FF] tabular-nums">
+              0{activeStep + 1} / 0{PROCESS_STEPS.length}
             </span>
           </div>
 
-          {/* Desktop Horizontal Process Flow */}
-          <div className="hidden lg:grid lg:grid-cols-6 gap-2 bg-[#12141A] p-2 rounded-2xl border border-white/10">
+          {/* Desktop Segmented Control */}
+          <div
+            role="tablist"
+            aria-label="Design process stages"
+            className="hidden lg:grid lg:grid-cols-6 gap-1.5 editorial-surface p-1.5 rounded-2xl"
+          >
             {PROCESS_STEPS.map((step, idx) => {
               const isActive = activeStep === idx;
               return (
                 <button
                   key={step.title}
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveStep(idx)}
-                  className={`p-4 rounded-xl text-left transition-all relative ${
-                    isActive
-                      ? 'bg-indigo-600 text-white font-bold shadow-lg shadow-indigo-600/30 scale-[1.02] z-10'
-                      : 'bg-[#16191E] text-gray-400 hover:text-gray-200 hover:bg-[#1C2028]'
+                  className={`relative p-4 rounded-xl text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF] ${
+                    isActive ? 'text-[#F5F5F7]' : 'text-[#A1A1A6] hover:text-[#F5F5F7]'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className={`text-xs font-mono font-bold tabular-nums ${isActive ? 'text-indigo-200' : 'text-gray-400'}`}>
-                      0{idx + 1}
-                    </span>
-                    <span className={isActive ? 'text-white' : ''}>
-                      {stepIcons[idx]}
-                    </span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="process-active-stage"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-white/[0.09] border border-white/[0.12] shadow-sm"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-2.5">
+                      <span
+                        className={`text-[11px] font-mono tabular-nums ${
+                          isActive ? 'text-[#0A84FF]' : 'text-[#6E6E73]'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span className={isActive ? 'text-[#0A84FF]' : 'text-[#6E6E73]'}>
+                        {stepIcons[idx]}
+                      </span>
+                    </div>
+                    <h4 className="text-[13px] font-semibold leading-snug">{step.title}</h4>
                   </div>
-                  <h4 className="text-sm font-semibold leading-snug">{step.title}</h4>
                 </button>
               );
             })}
           </div>
 
-          {/* Mobile Stacked Process Flow Buttons */}
+          {/* Mobile Stage Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:hidden gap-2">
             {PROCESS_STEPS.map((step, idx) => {
               const isActive = activeStep === idx;
@@ -84,57 +99,59 @@ export const DesignPhilosophy: React.FC = () => {
                 <button
                   key={step.title}
                   onClick={() => setActiveStep(idx)}
-                  className={`p-3 rounded-xl text-left transition-all ${
+                  className={`p-3.5 rounded-xl text-left transition-all border ${
                     isActive
-                      ? 'bg-indigo-600 text-white font-bold'
-                      : 'bg-[#16191E] text-gray-400 hover:bg-[#1C2028]'
+                      ? 'bg-white/[0.09] border-white/[0.16] text-[#F5F5F7]'
+                      : 'bg-white/[0.02] border-white/[0.07] text-[#A1A1A6] hover:bg-white/[0.05]'
                   }`}
                 >
-                  <span className="text-[10px] font-mono block text-indigo-200 tabular-nums">0{idx + 1}</span>
-                  <span className="text-xs font-semibold">{step.title}</span>
+                  <span className={`text-[10px] font-mono block tabular-nums mb-1 ${isActive ? 'text-[#0A84FF]' : 'text-[#6E6E73]'}`}>
+                    0{idx + 1}
+                  </span>
+                  <span className="text-xs font-semibold leading-snug block">{step.title}</span>
                 </button>
               );
             })}
           </div>
         </EditorialReveal>
 
-        {/* Selected Step Inspector Box */}
-        <EditorialReveal delay={0.12}>
-          <div className="bg-[#16191E] rounded-2xl border border-white/10 p-6 sm:p-8 lg:p-10">
+        {/* Stage Inspector */}
+        <EditorialReveal delay={0.1}>
+          <div className="editorial-surface rounded-[24px] p-6 sm:p-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStep}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
               >
                 <div className="lg:col-span-7">
-                  <div className="flex items-center gap-2 text-xs font-mono text-gray-400 mb-3">
-                    <span className="text-indigo-400 font-bold">Stage 0{activeStep + 1}</span>
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#A1A1A6] mb-3">
+                    <span className="text-[#0A84FF] font-medium">Stage 0{activeStep + 1}</span>
                     <span aria-hidden="true">·</span>
                     <span>{currentStep.subtitle}</span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-[#F5F5F7] mb-4">
                     {currentStep.title}
                   </h3>
 
-                  <p className="text-base text-gray-300 leading-relaxed font-normal">
+                  <p className="text-base text-[#A1A1A6] leading-relaxed font-normal max-w-[52ch]">
                     {currentStep.description}
                   </p>
                 </div>
 
-                <div className="lg:col-span-5 bg-[#0B0D0E] p-5 sm:p-6 rounded-xl border border-white/10">
-                  <span className="text-xs font-mono tracking-wide text-gray-400 block mb-3">
-                    Core Focus Areas
+                <div className="lg:col-span-5 bg-[#050507]/70 p-6 rounded-2xl border border-white/[0.08]">
+                  <span className="text-xs font-medium text-[#A1A1A6] block mb-4">
+                    What you receive
                   </span>
-                  <ul className="space-y-2 text-xs sm:text-sm text-gray-300 font-mono">
+                  <ul className="space-y-3 text-sm text-[#F5F5F7]">
                     {currentStep.keyActivities.map((activity) => (
-                      <li key={activity} className="flex items-center gap-2.5">
-                        <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>{activity}</span>
+                      <li key={activity} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#0A84FF] shrink-0 mt-0.5" />
+                        <span className="text-[13px] sm:text-sm text-[#D1D1D6]">{activity}</span>
                       </li>
                     ))}
                   </ul>
@@ -143,7 +160,6 @@ export const DesignPhilosophy: React.FC = () => {
             </AnimatePresence>
           </div>
         </EditorialReveal>
-
       </div>
     </section>
   );

@@ -4,49 +4,46 @@ import { TOOLS_AND_TECH } from '../data/portfolioData';
 import { EditorialReveal, EditorialStaggerGroup, EditorialStaggerItem } from './MotionPrimitives';
 
 const toolIconMap: Record<string, React.ReactNode> = {
-  PenTool: <PenTool className="w-5 h-5 text-indigo-400" />,
-  Image: <Image className="w-5 h-5 text-indigo-400" />,
-  Film: <Film className="w-5 h-5 text-indigo-400" />,
-  Cpu: <Cpu className="w-5 h-5 text-indigo-400" />,
-  Globe: <Globe className="w-5 h-5 text-indigo-400" />,
-  Terminal: <Terminal className="w-5 h-5 text-indigo-400" />,
-  Sparkles: <Sparkles className="w-5 h-5 text-indigo-400" />,
+  PenTool: <PenTool className="w-5 h-5 text-[#F5F5F7]" />,
+  Image: <Image className="w-5 h-5 text-[#F5F5F7]" />,
+  Film: <Film className="w-5 h-5 text-[#F5F5F7]" />,
+  Cpu: <Cpu className="w-5 h-5 text-[#F5F5F7]" />,
+  Globe: <Globe className="w-5 h-5 text-[#F5F5F7]" />,
+  Terminal: <Terminal className="w-5 h-5 text-[#F5F5F7]" />,
+  Sparkles: <Sparkles className="w-5 h-5 text-[#F5F5F7]" />,
 };
 
 export const ToolsTech: React.FC = () => {
   return (
-    <section id="tools" className="py-24 md:py-28 bg-[#0F1115] relative border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <EditorialReveal className="max-w-3xl mb-14">
-          <p className="text-xs font-mono text-indigo-400 tracking-wide mb-3">
+    <section id="tools" className="py-24 md:py-28 bg-[#090A0D] relative border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <EditorialReveal className="max-w-3xl mb-12">
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
             Toolkit
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 [text-wrap:balance]">
-            Tools & Technologies
+          <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-4 leading-[1.12] [text-wrap:balance]">
+            Modern tools that keep delivery fast.
           </h2>
-          <p className="text-base sm:text-lg text-gray-300 font-normal leading-relaxed">
-            The core design, motion, implementation, and AI-assisted platforms powering my daily workflow.
+          <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[54ch]">
+            Design, motion, implementation, and AI-assisted platforms integrated into a cohesive daily workflow.
           </p>
         </EditorialReveal>
 
-        {/* 7 Tools Grid */}
         <EditorialStaggerGroup
-          staggerDelay={0.05}
+          staggerDelay={0.04}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {TOOLS_AND_TECH.map((tool) => (
             <EditorialStaggerItem key={tool.id}>
-              <div className="group h-full bg-[#16191E] rounded-2xl border border-white/10 p-5 hover:border-indigo-500/40 transition-colors duration-200 flex items-start gap-4">
-                <div className="p-2.5 rounded-xl bg-[#0B0D0E] border border-white/10 shrink-0">
-                  {toolIconMap[tool.iconName] || <Sparkles className="w-5 h-5 text-indigo-400" />}
+              <div className="group h-full editorial-surface editorial-surface-hover rounded-2xl p-5 flex items-center gap-4">
+                <div className="p-2.5 rounded-xl bg-white/[0.05] border border-white/[0.08] shrink-0">
+                  {toolIconMap[tool.iconName] || <Sparkles className="w-5 h-5 text-[#F5F5F7]" />}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors truncate">
+                  <h3 className="text-sm sm:text-[15px] font-semibold text-[#F5F5F7] truncate">
                     {tool.name}
                   </h3>
-                  <p className="text-xs font-mono text-gray-400 mt-1">
+                  <p className="text-xs text-[#A1A1A6] mt-0.5 truncate">
                     {tool.category}
                   </p>
                 </div>
@@ -54,7 +51,6 @@ export const ToolsTech: React.FC = () => {
             </EditorialStaggerItem>
           ))}
         </EditorialStaggerGroup>
-
       </div>
     </section>
   );
