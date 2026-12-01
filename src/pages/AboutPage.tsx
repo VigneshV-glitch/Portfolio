@@ -37,10 +37,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenContact }) => {
           <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
             About Vignesh V
           </p>
-          <h1 className="text-[clamp(2.1rem,4.5vw,3.5rem)] font-semibold tracking-[-0.035em] text-[#F5F5F7] mb-5 leading-[1.08]">
+          <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-5 leading-[1.1]">
             Designing clarity for high-complexity domains.
           </h1>
-          <p className="text-base sm:text-[18px] text-[#A1A1A6] leading-relaxed max-w-[54ch]">
+          <p className="text-base sm:text-lg text-[#A1A1A6] leading-relaxed max-w-[54ch]">
             I'm a Senior UI/UX Designer specializing in digital products, SaaS platforms, enterprise systems, operational workflows, and AI-assisted experiences.
           </p>
         </EditorialReveal>

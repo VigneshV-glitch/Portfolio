@@ -20,10 +20,10 @@ export const WhatIDo: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
             Capabilities
           </p>
-          <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-4 leading-[1.12] [text-wrap:balance]">
+          <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.025em] text-[#F5F5F7] mb-4 leading-[1.14] [text-wrap:balance]">
             What you can count on across every engagement.
           </h2>
-          <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[54ch]">
+          <p className="text-base text-[#A1A1A6] font-normal leading-[1.65] max-w-[54ch]">
             End-to-end UX strategy, structured information architecture, scalable design systems, and collaborative engineering delivery.
           </p>
         </EditorialReveal>
@@ -52,7 +52,7 @@ export const WhatIDo: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-white/[0.07]">
-                  <ul className="space-y-2 text-xs text-[#D1D1D6]">
+                  <ul className="space-y-2 text-sm text-[#D1D1D6]">
                     {cap.deliverables.map((item) => (
                       <li key={item} className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-[#0A84FF] shrink-0" />

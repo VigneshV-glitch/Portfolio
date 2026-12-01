@@ -21,10 +21,10 @@ export const ToolsTech: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
             Toolkit
           </p>
-          <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-4 leading-[1.12] [text-wrap:balance]">
+          <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.025em] text-[#F5F5F7] mb-4 leading-[1.14] [text-wrap:balance]">
             Modern tools that keep delivery fast.
           </h2>
-          <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[54ch]">
+          <p className="text-base text-[#A1A1A6] font-normal leading-[1.65] max-w-[54ch]">
             Design, motion, implementation, and AI-assisted platforms integrated into a cohesive daily workflow.
           </p>
         </EditorialReveal>
@@ -40,10 +40,10 @@ export const ToolsTech: React.FC = () => {
                   {toolIconMap[tool.iconName] || <Sparkles className="w-5 h-5 text-[#F5F5F7]" />}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm sm:text-[15px] font-semibold text-[#F5F5F7] truncate">
+                  <h3 className="text-base font-semibold text-[#F5F5F7] truncate">
                     {tool.name}
                   </h3>
-                  <p className="text-xs text-[#A1A1A6] mt-0.5 truncate">
+                  <p className="text-sm text-[#A1A1A6] mt-0.5 truncate">
                     {tool.category}
                   </p>
                 </div>

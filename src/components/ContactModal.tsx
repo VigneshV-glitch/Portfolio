@@ -85,7 +85,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               Share a few details about your product or team, and let's explore how we can work together.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+            <form onSubmit={handleSubmit} className="space-y-4 text-sm">
               <div>
                 <label className="block text-[#D1D1D6] mb-2 font-medium">Project Domain / Scope</label>
                 <div className="flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       type="button"
                       key={pt}
                       onClick={() => setFormData({ ...formData, projectType: pt })}
-                      className={`px-3.5 py-1.5 rounded-full border text-left transition-all text-xs ${
+                      className={`px-3.5 py-1.5 rounded-full border text-left transition-all text-xs sm:text-sm ${
                         formData.projectType === pt
                           ? 'bg-[#0A84FF] text-white border-[#0A84FF] font-medium'
                           : 'bg-white/[0.04] text-[#A1A1A6] border-white/[0.1] hover:border-white/[0.2] hover:text-[#F5F5F7]'

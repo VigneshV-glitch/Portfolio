@@ -26,14 +26,58 @@ export const PROJECTS: Project[] = [
     designFocus: 'Data-heavy interfaces, operational efficiency and complex interaction design.',
     caseStudy: {
       overview:
-        'Designed transportation management experiences focused on trip operations, resource allocation and real-time operational visibility across high-volume dispatch workflows.',
+        'Designed transportation management experiences focused on trip operations, resource allocation, and real-time operational visibility across high-volume dispatch workflows.',
+      context:
+        'Transportation teams coordinate hundreds of active trips, multi-stop cargo manifests, carrier assignments, and unexpected route delays every day. When dispatchers must jump between disconnected spreadsheets and rigid legacy tables, small delays compound into missed delivery windows.',
       challenge:
         'Operations managers struggled with fragmented trip views, uncoordinated delay tracking, and rigid data tables that made multi-condition filtering slow during time-critical dispatch windows.',
+      userNeeds: [
+        {
+          role: 'Dispatch Coordinators',
+          need: 'Immediate visibility into unassigned loads, active trip states, and stop-level exceptions without opening multiple tabs.',
+        },
+        {
+          role: 'Operations Managers',
+          need: 'At-a-glance operational KPIs and saved filter views to monitor SLA health across regions and carriers.',
+        },
+        {
+          role: 'Fleet & Carrier Planners',
+          need: 'Streamlined cargo, stop sequencing, and resource assignment flows that prevent conflicting allocations.',
+        },
+      ],
+      constraints: [
+        'High information density required without sacrificing scannability on standard laptop viewports.',
+        'Complex AND/OR conditional filtering logic had to remain approachable for non-technical dispatchers.',
+        'Reusable table, filter, and status patterns needed to scale consistently across all TMS modules.',
+      ],
       systemApproach: [
         'Dashboard and operational KPI design surfaced key trip health indicators immediately',
         'Trip lifecycle and assignment workflows unified dispatch state transitions',
         'Cargo, stops and delay management structured multi-stop exception tracking',
         'Advanced DataTable with conditional filtering, dynamic filters, quick filters, and saved views',
+      ],
+      designDecisions: [
+        {
+          title: 'Layered Filtering Architecture (Quick Chips + Conditional Builder)',
+          rationale:
+            'Dispatchers frequently repeat 80% of their queries (e.g., Delayed Trips, Unassigned Loads) while occasionally needing complex multi-attribute rules.',
+          outcome:
+            'Paired one-click quick filter chips and saved views with an expandable conditional filter builder so speed and power coexist without cluttering the table.',
+        },
+        {
+          title: 'Unified Trip Lifecycle & Stop Timeline',
+          rationale:
+            'Separating cargo details, stop sequences, and delay logs into isolated pages forced constant context-switching.',
+          outcome:
+            'Consolidated trip status, stop progression, and delay reasons into a structured contextual workflow.',
+        },
+        {
+          title: 'KPI-First Operational Header',
+          rationale:
+            'Tables alone hide systemic bottlenecks until someone manually sorts or counts rows.',
+          outcome:
+            'Anchored the workspace with scannable KPI summary cards linked directly to table filter states.',
+        },
       ],
       keyFeatures: [
         {
@@ -65,6 +109,8 @@ export const PROJECTS: Project[] = [
           desc: 'Established reusable table, filter, and status patterns across core TMS operational modules.',
         },
       ],
+      reflection:
+        'Designing for high-frequency enterprise tables reinforced that progressive disclosure is essential: surfacing common actions upfront while keeping advanced conditional logic one click away keeps both novice and power users productive.',
     },
   },
   {
@@ -91,14 +137,46 @@ export const PROJECTS: Project[] = [
     designFocus: 'Process clarity, operational visibility and consistent user experiences.',
     caseStudy: {
       overview:
-        'Worked on structuring logistics-related operational experiences into clear, manageable workflows that give operations teams consistent visibility across milestones.',
+        'Worked on structuring logistics-related operational experiences into clear, manageable workflows that give operations teams consistent visibility across shipment milestones.',
+      context:
+        'Logistics operations span booking, transit checkpoints, exception handling, and final delivery confirmation. As business rules expanded, the interface needed a coherent structural backbone so teams could track where every shipment stood.',
       challenge:
         'Complex logistics requirements spanned multiple operational stages and user roles, creating fragmented navigation and inconsistent status interpretation across screens.',
+      userNeeds: [
+        {
+          role: 'Operations Specialists',
+          need: 'A predictable step-by-step milestone view that clarifies what action is required next on any shipment.',
+        },
+        {
+          role: 'Team Leads & Stakeholders',
+          need: 'Consistent KPI summaries and status semantics across every module to review operational health.',
+        },
+      ],
+      constraints: [
+        'Dense business requirements had to be translated into intuitive, role-aligned navigation without losing edge-case coverage.',
+        'Status indicators needed strict visual consistency across dashboards, lists, and detail views.',
+      ],
       systemApproach: [
         'Business requirement understanding translated domain rules into structured user flows',
         'Operational dashboard and KPI layouts prioritized actionable shipment milestones',
         'Workflow and navigation structuring aligned modules around real operational sequences',
         'Status-based information presentation and reusable patterns validated via interactive prototypes',
+      ],
+      designDecisions: [
+        {
+          title: 'Task-Aligned Navigation Architecture',
+          rationale:
+            'Organizing screens by database entities forced users to memorize where each operational step lived.',
+          outcome:
+            'Restructured module navigation around real-world operational sequences and daily responsibilities.',
+        },
+        {
+          title: 'Standardized Status Semantics',
+          rationale:
+            'Inconsistent labels and color coding across modules caused hesitation during exception reviews.',
+          outcome:
+            'Defined a unified status presentation pattern used consistently across KPI cards, tables, and detail drawers.',
+        },
       ],
       keyFeatures: [
         {
@@ -130,6 +208,8 @@ export const PROJECTS: Project[] = [
           desc: 'Delivered standardized interface patterns and interactive prototypes for consistent product scaling.',
         },
       ],
+      reflection:
+        'Early alignment on business requirements and interactive prototypes prevented structural rework later—allowing stakeholders to experience the workflow end-to-end before engineering began.',
     },
   },
   {
@@ -156,14 +236,46 @@ export const PROJECTS: Project[] = [
     designFocus: 'Information hierarchy, configuration usability and scalable operational interfaces.',
     caseStudy: {
       overview:
-        'Designed structured warehouse-management experiences with a focus on organizing complex warehouse information, physical hierarchies, and operational configurations.',
+        'Designed structured warehouse-management experiences with a focus on organizing complex warehouse information, physical storage hierarchies, and operational configurations.',
+      context:
+        'Setting up a warehouse digitally requires modeling physical reality—facilities, zones, aisles, racks, bins, and storage rules. If configuration screens feel overwhelming, onboarding new facilities slows down and data accuracy suffers.',
       challenge:
         'Configuring multi-level warehouse structures, storage zones, and operational rules involved deeply nested data and dense setup forms that were difficult to navigate and maintain.',
+      userNeeds: [
+        {
+          role: 'Warehouse Administrators',
+          need: 'A logical setup hierarchy to define zones, racks, bins, and capacity rules without losing track of parent-child relationships.',
+        },
+        {
+          role: 'Implementation & Ops Teams',
+          need: 'Scannable configuration tables and validation-ready forms to audit and update facility rules quickly.',
+        },
+      ],
+      constraints: [
+        'Deeply nested hierarchical entities needed clear orientation cues (breadcrumbs, tree context) without consuming excessive screen width.',
+        'Setup workflows needed separation from daily monitoring views to keep both experiences focused.',
+      ],
       systemApproach: [
         'Warehouse configuration architecture mapped logical setup sequences',
         'Hierarchical data organization structured zones, aisles, racks, and bin attributes',
         'Navigation and module structuring separated setup workflows from daily monitoring',
         'Clean forms, tables, and interactive functional mockups validated usability early',
+      ],
+      designDecisions: [
+        {
+          title: 'Parent-Child Hierarchy & Contextual Drill-Down',
+          rationale:
+            'Flat tables could not convey how facilities, zones, aisles, and bins relate to one another.',
+          outcome:
+            'Structured hierarchical navigation with clear parent context and inline inspection so administrators always know where they are.',
+        },
+        {
+          title: 'Modular Form & Table Pairing',
+          rationale:
+            'Monolithic multi-page setup forms caused fatigue and higher error rates.',
+          outcome:
+            'Grouped related configuration fields into scannable sections paired with structured summary tables.',
+        },
       ],
       keyFeatures: [
         {
@@ -195,6 +307,8 @@ export const PROJECTS: Project[] = [
           desc: 'Created an extensible navigation and table-form architecture ready for expanding WMS capabilities.',
         },
       ],
+      reflection:
+        'Organizing hierarchical data is as much about spatial orientation as it is about form design. Clear breadcrumbs and predictable module boundaries turned intimidating configuration screens into manageable steps.',
     },
   },
   {
@@ -223,13 +337,49 @@ export const PROJECTS: Project[] = [
     caseStudy: {
       overview:
         'Designed dock and facility-management workflows covering scheduling, gate check-ins, yard movements, dock maintenance, and equipment handling.',
+      context:
+        'A busy distribution facility relies on tight coordination between incoming trucks at the gate, staged trailers in the yard, active loading bays, maintenance holds, and material-handling equipment.',
       challenge:
         'Facility teams coordinated dock schedules, gate arrivals, yard trailers, maintenance lockouts, and equipment assignments across disconnected tools, causing bottlenecks and poor resource visibility.',
+      userNeeds: [
+        {
+          role: 'Dock Schedulers',
+          need: 'Visual bay timelines to allocate time slots and spot maintenance lockouts before assigning carriers.',
+        },
+        {
+          role: 'Gate & Yard Operators',
+          need: 'Fast check-in/check-out forms and live yard queue visibility to route trailers without delays.',
+        },
+        {
+          role: 'Facility Supervisors',
+          need: 'Immediate status of dock maintenance and equipment handler availability.',
+        },
+      ],
+      constraints: [
+        'Multiple facility touchpoints (Gate, Yard, Dock, Maintenance, Equipment) needed to share a unified status language.',
+        'Gate and yard workflows required fast data entry with minimal clicks during peak arrival windows.',
+      ],
       systemApproach: [
         'Unified Dock Scheduler for visual bay allocation and time-slot coordination',
         'Dedicated Gate Management and Yard Management flows for seamless inbound/outbound handoffs',
         'Integrated Dock Maintenance and Equipment Handler tracking for operational safety and readiness',
         'Status-based interfaces, operational tables, and streamlined forms across every facility touchpoint',
+      ],
+      designDecisions: [
+        {
+          title: 'Connected Gate-to-Yard-to-Dock Handoff',
+          rationale:
+            'Treating gate check-in, yard staging, and dock assignment as separate silos created blind spots.',
+          outcome:
+            'Designed connected status transitions so a trailer checked in at the gate flows seamlessly into yard staging and bay scheduling.',
+        },
+        {
+          title: 'Maintenance & Equipment Awareness in Scheduling',
+          rationale:
+            'Scheduling a bay that is under maintenance or lacks equipment causes immediate operational halts.',
+          outcome:
+            'Surfaced bay maintenance holds and equipment handler readiness directly alongside scheduling controls.',
+        },
       ],
       keyFeatures: [
         {
@@ -261,6 +411,8 @@ export const PROJECTS: Project[] = [
           desc: 'Status-driven interfaces made bay availability and equipment allocation immediately scannable.',
         },
       ],
+      reflection:
+        'Facility software succeeds when physical movement and digital state stay in sync. Designing clear status transitions across Gate, Yard, and Dock eliminated ambiguity for teams on the ground.',
     },
   },
   {
@@ -289,13 +441,45 @@ export const PROJECTS: Project[] = [
     caseStudy: {
       overview:
         'Worked on fleet-management experiences designed to organize vehicle health, driver records, and operational resource allocation into streamlined SaaS workflows.',
+      context:
+        'Fleet coordinators oversee dozens or hundreds of vehicles and drivers simultaneously—tracking readiness, maintenance schedules, compliance records, and active trip pairings.',
       challenge:
         'Fleet coordinators needed to balance vehicle availability, driver profiles, compliance statuses, and active assignments without getting lost in cluttered spreadsheets.',
+      userNeeds: [
+        {
+          role: 'Fleet Managers',
+          need: 'An immediate overview of active, idle, and maintenance-bound vehicles across the fleet.',
+        },
+        {
+          role: 'Driver & Resource Coordinators',
+          need: 'Clean profile views and pairing workflows to match available drivers with road-ready vehicles.',
+        },
+      ],
+      constraints: [
+        'Vehicle and driver records contain dense operational metadata that must remain scannable.',
+        'Resource allocation needed interactive prototype validation to verify edge cases.',
+      ],
       systemApproach: [
         'Fleet dashboard designed for immediate operational visibility across vehicles and drivers',
         'Structured vehicle management and driver management workflows for clean record keeping',
         'Resource allocation interfaces pairing availability status with assignment actions',
         'Status-based data presentation validated through interactive UI prototypes',
+      ],
+      designDecisions: [
+        {
+          title: 'Readiness-First Fleet Summary',
+          rationale:
+            'Coordinators first need to know what is ready to dispatch versus what is blocked by maintenance.',
+          outcome:
+            'Structured the dashboard around clear readiness states with one-click drill-down into vehicle or driver records.',
+        },
+        {
+          title: 'Paired Vehicle & Driver Allocation Flow',
+          rationale:
+            'Switching between separate Vehicle and Driver modules made assignment error-prone.',
+          outcome:
+            'Designed resource allocation views that surface availability and status side-by-side.',
+        },
       ],
       keyFeatures: [
         {
@@ -327,6 +511,8 @@ export const PROJECTS: Project[] = [
           desc: 'Clear status-based data presentation improved visibility across operational fleets.',
         },
       ],
+      reflection:
+        'Interactive prototypes proved invaluable in validating driver-to-vehicle pairing edge cases early, ensuring the final interface felt effortless for daily coordinators.',
     },
   },
   {
@@ -355,13 +541,45 @@ export const PROJECTS: Project[] = [
     caseStudy: {
       overview:
         'Contributed to sports-oriented digital experiences and creative communication for StarsIn, combining product UI exploration with After Effects motion production and brand storytelling.',
+      context:
+        'Unlike pure enterprise tools, StarsIn required high visual energy—showcasing athletic talent, scouting credentials, and brand identity across both product concepts and external social/motion campaigns.',
       challenge:
         'Presenting athlete profiles and scouting information in an engaging format while building cohesive motion graphics and promotional visuals for external audiences.',
+      userNeeds: [
+        {
+          role: 'Scouts & Talent Evaluators',
+          need: 'Quickly scan athlete highlights, stats, and scouting credentials without wading through cluttered pages.',
+        },
+        {
+          role: 'Brand & Social Audiences',
+          need: 'Memorable visual storytelling, crisp motion reveals, and engaging carousel narratives.',
+        },
+      ],
+      constraints: [
+        'Maintaining brand consistency across static UI concepts, After Effects motion scenes, and social creatives.',
+        'Iterating rapidly on visual pacing and messaging based on stakeholder feedback.',
+      ],
       systemApproach: [
         'Designed sports talent and scouting profile experiences focused on clear athlete highlights',
         'Explored information presentation and discovery concepts tailored for scouts and fans',
         'Produced After Effects logo reveals, scene-based animations, and promotional videos',
         'Crafted LinkedIn carousels and creative assets refined through iterative stakeholder feedback',
+      ],
+      designDecisions: [
+        {
+          title: 'Highlight-Driven Athlete Profile Structure',
+          rationale:
+            'Scouts evaluate talent visually first and verify metrics second.',
+          outcome:
+            'Structured profile concepts around media reels and key performance indicators in a clean, scannable hierarchy.',
+        },
+        {
+          title: 'Cohesive Motion & Social Identity',
+          rationale:
+            'Product visuals and promotional videos needed to feel like one unified brand.',
+          outcome:
+            'Aligned After Effects logo reveals, scene transitions, and LinkedIn carousels around a consistent visual language.',
+        },
       ],
       keyFeatures: [
         {
@@ -393,6 +611,8 @@ export const PROJECTS: Project[] = [
           desc: 'Made sports talent discovery and promotional storytelling sharper and more memorable.',
         },
       ],
+      reflection:
+        'Working across UI design and After Effects motion production strengthened how I think about pacing, visual rhythm, and storytelling—skills that carry directly into product micro-interactions.',
     },
   },
   {
@@ -425,13 +645,49 @@ export const PROJECTS: Project[] = [
     caseStudy: {
       overview:
         'Designed a multi-vertical logistics ecosystem connecting individuals, businesses, service providers and job seekers through a unified digital platform—from BRD/FRD discovery through frontend handoff.',
+      context:
+        'LogistikGuru brings together multiple logistics verticals—service directories, company profiles, provider onboarding, and career opportunities—under one roof. Each audience arrives with a different intent, yet all need a seamless discovery experience.',
       challenge:
         'Serving vastly different user groups and logistics verticals within a single platform risked fragmented navigation, confusing search behavior, and inconsistent UI components.',
+      userNeeds: [
+        {
+          role: 'Businesses & Individuals',
+          need: 'A fast universal search with global filters to compare verified logistics service providers across verticals.',
+        },
+        {
+          role: 'Service Providers',
+          need: 'A guided "Get Listed" onboarding flow and rich company profile pages to showcase capabilities.',
+        },
+        {
+          role: 'Job Seekers',
+          need: 'Vertical-specific filtering and clear navigation to discover relevant logistics roles.',
+        },
+      ],
+      constraints: [
+        'Broad multi-vertical scope defined across detailed BRD/FRD documentation.',
+        'Needed a single tokenized Figma design system supporting desktop portals and responsive mobile breakpoints.',
+      ],
       systemApproach: [
         'Conducted BRD/FRD analysis and mapped multi-persona user journeys and information architecture',
         'Built a comprehensive Figma design system powering homepage and vertical portal experiences',
         'Architected Universal Search, Global Filters, and grouped vs. vertical-specific search results',
         'Designed Get Listed onboarding, detailed company profiles, responsive mobile views, and frontend handoff specs',
+      ],
+      designDecisions: [
+        {
+          title: 'Grouped vs. Vertical-Specific Search Results',
+          rationale:
+            'Broad queries need cross-vertical clarity, while targeted queries need deep vertical-specific filtering.',
+          outcome:
+            'Designed a dual-mode search experience: grouped category previews for universal queries and tailored filter sets when scoped to a vertical.',
+        },
+        {
+          title: 'Tokenized Figma Design System From Day One',
+          rationale:
+            'Designing multiple vertical portals without shared components would multiply engineering effort.',
+          outcome:
+            'Established reusable cards, filters, forms, and responsive grids in Figma before scaling across all portals.',
+        },
       ],
       keyFeatures: [
         {
@@ -463,6 +719,8 @@ export const PROJECTS: Project[] = [
           desc: 'Delivered a reusable Figma design system and responsive templates ready for engineering scale.',
         },
       ],
+      reflection:
+        'Owning the full lifecycle—from BRD/FRD analysis to responsive mobile handoff—showed how critical a unified search and component architecture is when multiple audiences share one marketplace.',
     },
   },
 ];

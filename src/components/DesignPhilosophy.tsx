@@ -25,11 +25,11 @@ export const DesignPhilosophy: React.FC = () => {
             How We Work Together
           </p>
 
-          <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-4 leading-[1.12] [text-wrap:balance]">
+          <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.025em] text-[#F5F5F7] mb-4 leading-[1.14] [text-wrap:balance]">
             From your requirements to a shipped product.
           </h2>
 
-          <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[54ch]">
+          <p className="text-base text-[#A1A1A6] font-normal leading-[1.65] max-w-[54ch]">
             A transparent, repeatable six-stage workflow that keeps stakeholders aligned, reduces ambiguity, and gives engineering clear direction at every milestone.
           </p>
         </EditorialReveal>
@@ -74,7 +74,7 @@ export const DesignPhilosophy: React.FC = () => {
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-2.5">
                       <span
-                        className={`text-[11px] font-mono tabular-nums ${
+                        className={`text-xs font-mono tabular-nums ${
                           isActive ? 'text-[#0A84FF]' : 'text-[#6E6E73]'
                         }`}
                       >
@@ -84,7 +84,7 @@ export const DesignPhilosophy: React.FC = () => {
                         {stepIcons[idx]}
                       </span>
                     </div>
-                    <h4 className="text-[13px] font-semibold leading-snug">{step.title}</h4>
+                    <h4 className="text-sm font-semibold leading-snug">{step.title}</h4>
                   </div>
                 </button>
               );
@@ -105,10 +105,10 @@ export const DesignPhilosophy: React.FC = () => {
                       : 'bg-white/[0.02] border-white/[0.07] text-[#A1A1A6] hover:bg-white/[0.05]'
                   }`}
                 >
-                  <span className={`text-[10px] font-mono block tabular-nums mb-1 ${isActive ? 'text-[#0A84FF]' : 'text-[#6E6E73]'}`}>
+                  <span className={`text-xs font-mono block tabular-nums mb-1 ${isActive ? 'text-[#0A84FF]' : 'text-[#6E6E73]'}`}>
                     0{idx + 1}
                   </span>
-                  <span className="text-xs font-semibold leading-snug block">{step.title}</span>
+                  <span className="text-sm font-semibold leading-snug block">{step.title}</span>
                 </button>
               );
             })}

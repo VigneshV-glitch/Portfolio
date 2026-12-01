@@ -25,14 +25,14 @@ export const Hero: React.FC<HeroProps> = () => {
           {/* Hero Narrative */}
           <div className="lg:col-span-7 flex flex-col items-start">
             <EditorialReveal immediate delay={0.04} yOffset={10}>
-              <p className="text-xs sm:text-[13px] font-medium text-[#A1A1A6] tracking-wide mb-5 flex items-center gap-2">
+              <p className="text-xs sm:text-sm font-medium text-[#A1A1A6] tracking-wide mb-4 flex items-center gap-2">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#0A84FF]" aria-hidden="true" />
                 <span>Vignesh V — Senior UI/UX Designer</span>
               </p>
             </EditorialReveal>
 
             <EditorialReveal immediate delay={0.1} yOffset={16} duration={0.6}>
-              <h1 className="text-[clamp(2.35rem,5vw,4.1rem)] font-semibold tracking-[-0.035em] text-[#F5F5F7] leading-[1.06] mb-6 max-w-2xl [text-wrap:balance]">
+              <h1 className="text-[clamp(2.25rem,4vw,3.35rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] leading-[1.08] mb-6 max-w-2xl [text-wrap:balance]">
                 Where Product Strategy{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-b from-[#F5F5F7] via-[#F5F5F7] to-[#8E8E93]">
                   Meets Meaningful Experiences.
@@ -41,11 +41,11 @@ export const Hero: React.FC<HeroProps> = () => {
             </EditorialReveal>
 
             <EditorialReveal immediate delay={0.18} yOffset={14} duration={0.6}>
-              <div className="space-y-4 text-base sm:text-[18px] text-[#A1A1A6] font-normal leading-[1.6] mb-10 max-w-[54ch]">
+              <div className="space-y-4 text-base sm:text-lg text-[#A1A1A6] font-normal leading-[1.6] mb-9 max-w-[54ch]">
                 <p>
                   Whether you are scaling an enterprise SaaS platform, untangling operational logistics, or launching an AI-assisted product, I turn intricate business requirements into interfaces your users can master without friction.
                 </p>
-                <p className="text-sm sm:text-[15px] text-[#8E8E93]">
+                <p className="text-sm sm:text-base text-[#8E8E93]">
                   From early requirement discovery and UX architecture to scalable design systems, interactive prototypes, and developer handoff.
                 </p>
               </div>
@@ -98,10 +98,10 @@ export const Hero: React.FC<HeroProps> = () => {
                   />
                   <div className="absolute bottom-4 left-4 right-4 glass-surface rounded-2xl px-4 py-3 flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-medium text-[#F5F5F7]">Vignesh V</p>
-                      <p className="text-[11px] text-[#A1A1A6]">Enterprise SaaS & Systems UX</p>
+                      <p className="text-sm font-medium text-[#F5F5F7]">Vignesh V</p>
+                      <p className="text-xs text-[#A1A1A6]">Enterprise SaaS & Systems UX</p>
                     </div>
-                    <span className="text-[11px] font-mono text-[#0A84FF] bg-[#0A84FF]/15 px-2.5 py-1 rounded-full">
+                    <span className="text-xs font-mono text-[#0A84FF] bg-[#0A84FF]/15 px-2.5 py-1 rounded-full">
                       7 Products
                     </span>
                   </div>

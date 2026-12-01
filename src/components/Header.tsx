@@ -73,7 +73,7 @@ export const Header: React.FC<HeaderProps> = () => {
             className="w-7 h-7 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[15px] sm:text-base font-semibold tracking-tight text-[#F5F5F7]">
+            <span className="text-base font-semibold tracking-tight text-[#F5F5F7]">
               Vignesh V
             </span>
             <span className="hidden lg:inline text-xs text-[#A1A1A6] font-normal">
@@ -93,7 +93,7 @@ export const Header: React.FC<HeaderProps> = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-4 py-1.5 text-[13px] font-medium rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF] ${
+                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF] ${
                   active ? 'text-[#F5F5F7]' : 'text-[#A1A1A6] hover:text-[#F5F5F7]'
                 }`}
               >

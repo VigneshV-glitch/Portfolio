@@ -7,6 +7,13 @@ import { ContactModal } from './components/ContactModal';
 import { HomePage } from './pages/HomePage';
 import { WorkPage } from './pages/WorkPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
+import { TmsCaseStudyPage } from './pages/case-studies/TmsCaseStudyPage';
+import { MilestoneCaseStudyPage } from './pages/case-studies/MilestoneCaseStudyPage';
+import { WmsCaseStudyPage } from './pages/case-studies/WmsCaseStudyPage';
+import { DmsCaseStudyPage } from './pages/case-studies/DmsCaseStudyPage';
+import { FmsCaseStudyPage } from './pages/case-studies/FmsCaseStudyPage';
+import { StarsInCaseStudyPage } from './pages/case-studies/StarsInCaseStudyPage';
+import { LogistikGuruCaseStudyPage } from './pages/case-studies/LogistikGuruCaseStudyPage';
 import { AboutPage } from './pages/AboutPage';
 import { ExpertisePage } from './pages/ExpertisePage';
 import { ContactPage } from './pages/ContactPage';
@@ -35,6 +42,13 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<HomePage onOpenContact={handleOpenContact} />} />
           <Route path="/work" element={<WorkPage onOpenContact={handleOpenContact} />} />
+          <Route path="/work/tms" element={<TmsCaseStudyPage onOpenContact={handleOpenContact} />} />
+          <Route path="/work/milestone" element={<MilestoneCaseStudyPage onOpenContact={handleOpenContact} />} />
+          <Route path="/work/wms" element={<WmsCaseStudyPage onOpenContact={handleOpenContact} />} />
+          <Route path="/work/dms" element={<DmsCaseStudyPage onOpenContact={handleOpenContact} />} />
+          <Route path="/work/fms" element={<FmsCaseStudyPage onOpenContact={handleOpenContact} />} />
+          <Route path="/work/starsin" element={<StarsInCaseStudyPage onOpenContact={handleOpenContact} />} />
+          <Route path="/work/logistikguru" element={<LogistikGuruCaseStudyPage onOpenContact={handleOpenContact} />} />
           <Route path="/work/:slug" element={<CaseStudyPage onOpenContact={handleOpenContact} />} />
           <Route path="/about" element={<AboutPage onOpenContact={handleOpenContact} />} />
           <Route path="/expertise" element={<ExpertisePage onOpenContact={handleOpenContact} />} />

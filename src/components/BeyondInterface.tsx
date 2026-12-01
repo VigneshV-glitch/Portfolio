@@ -25,10 +25,10 @@ export const BeyondInterface: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
             Domain Fluency
           </p>
-          <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-5 leading-[1.12] [text-wrap:balance]">
+          <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.025em] text-[#F5F5F7] mb-5 leading-[1.14] [text-wrap:balance]">
             Experience across the industries your users operate in.
           </h2>
-          <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[56ch]">
+          <p className="text-base text-[#A1A1A6] font-normal leading-[1.65] max-w-[56ch]">
             From transportation and warehouse operations to marketplaces, healthcare, and media, designing for real-world constraints means understanding workflows, roles, and edge cases—not just screens.
           </p>
         </EditorialReveal>
@@ -57,7 +57,7 @@ export const BeyondInterface: React.FC = () => {
                     </div>
                     <div>
                       <h4 className="text-sm font-semibold text-[#F5F5F7] mb-0.5">{domain.name}</h4>
-                      <span className="text-[11px] text-[#6E6E73]">Inspect domain</span>
+                      <span className="text-xs text-[#6E6E73]">Inspect domain</span>
                     </div>
                   </button>
                 </EditorialStaggerItem>
@@ -80,20 +80,20 @@ export const BeyondInterface: React.FC = () => {
                     {domainIcons[activeDomain.id]}
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase text-[#0A84FF] tracking-wider">Domain Focus</span>
+                    <span className="text-xs font-mono uppercase text-[#0A84FF] tracking-wider">Domain Focus</span>
                     <h3 className="text-xl sm:text-2xl font-semibold text-[#F5F5F7]">{activeDomain.name}</h3>
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed font-normal mb-6">
+                <p className="text-sm sm:text-base text-[#A1A1A6] leading-relaxed font-normal mb-6">
                   {activeDomain.description}
                 </p>
 
                 <div className="mb-5 p-4 rounded-2xl bg-[#050507]/70 border border-white/[0.08]">
-                  <span className="text-[11px] font-mono uppercase text-[#6E6E73] block mb-2.5">
+                  <span className="text-xs font-mono uppercase text-[#6E6E73] block mb-2.5">
                     Complexity Handled
                   </span>
-                  <ul className="space-y-2 text-xs sm:text-[13px] text-[#D1D1D6]">
+                  <ul className="space-y-2 text-sm text-[#D1D1D6]">
                     {activeDomain.complexityFactors.map((factor) => (
                       <li key={factor} className="flex items-center gap-2.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#0A84FF] shrink-0" />
@@ -103,8 +103,8 @@ export const BeyondInterface: React.FC = () => {
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#0A84FF]/[0.08] border border-[#0A84FF]/20 text-xs sm:text-[13px] text-[#E5E5EA]">
-                  <span className="text-[11px] font-mono uppercase text-[#0A84FF] block font-medium mb-1">
+                <div className="p-4 rounded-2xl bg-[#0A84FF]/[0.08] border border-[#0A84FF]/20 text-sm text-[#E5E5EA]">
+                  <span className="text-xs font-mono uppercase text-[#0A84FF] block font-medium mb-1">
                     Key Outcome
                   </span>
                   <p className="leading-relaxed">

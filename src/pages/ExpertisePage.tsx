@@ -17,10 +17,10 @@ export const ExpertisePage: React.FC<ExpertisePageProps> = ({ onOpenContact }) =
           <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
             Capabilities & Toolkit
           </p>
-          <h1 className="text-[clamp(2.1rem,4.5vw,3.5rem)] font-semibold tracking-[-0.035em] text-[#F5F5F7] mb-4 leading-[1.08]">
+          <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-4 leading-[1.1]">
             Design Capabilities & Tools
           </h1>
-          <p className="text-base sm:text-[18px] text-[#A1A1A6] leading-relaxed max-w-[54ch]">
+          <p className="text-base sm:text-lg text-[#A1A1A6] leading-relaxed max-w-[54ch]">
             End-to-end product discovery, UX architecture, UI design systems, interactive prototyping, and developer handoff.
           </p>
         </EditorialReveal>

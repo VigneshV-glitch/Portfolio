@@ -32,15 +32,15 @@ export const AboutSnapshot: React.FC = () => {
               How Your Product Benefits
             </p>
 
-            <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-6 leading-[1.12] [text-wrap:balance]">
+            <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.025em] text-[#F5F5F7] mb-6 leading-[1.14] [text-wrap:balance]">
               Design that respects your users' time and your team's velocity.
             </h2>
 
-            <div className="space-y-4 text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.65] mb-9 max-w-[54ch]">
+            <div className="space-y-4 text-base text-[#A1A1A6] font-normal leading-[1.65] mb-9 max-w-[54ch]">
               <p>
                 I specialize in enterprise applications, SaaS platforms, and high-density operational systems. Combining business context with user-centered structure, I help teams replace fragmented screens with practical, predictable experiences.
               </p>
-              <p className="text-sm sm:text-[15px] text-[#8E8E93]">
+              <p className="text-sm sm:text-base text-[#8E8E93]">
                 Whether you need a fresh product foundation or an overhaul of an existing workflow, I stay involved from discovery and information architecture through prototyping and implementation support.
               </p>
             </div>

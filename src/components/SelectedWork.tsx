@@ -80,25 +80,25 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
                 <span className="text-[#D1D1D6]">{project.category}</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#F5F5F7] mb-3 group-hover:text-white transition-colors leading-[1.18]">
+              <h3 className="text-xl sm:text-2xl font-semibold text-[#F5F5F7] mb-3 group-hover:text-white transition-colors leading-[1.2]">
                 {project.title}
               </h3>
 
-              <p className="text-sm sm:text-[15px] text-[#A1A1A6] leading-relaxed mb-5 font-normal max-w-[50ch]">
+              <p className="text-sm sm:text-base text-[#A1A1A6] leading-relaxed mb-5 font-normal max-w-[50ch]">
                 {project.description}
               </p>
 
               {/* Key Contributions */}
               {project.contributions.length > 0 ? (
                 <div className="mb-5">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#6E6E73] block mb-2.5">
+                  <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#6E6E73] block mb-2.5">
                     Key Contributions
                   </span>
                   <ul className="flex flex-wrap gap-2">
                     {project.contributions.map((item) => (
                       <li
                         key={item}
-                        className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-[#D1D1D6] leading-snug"
+                        className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs sm:text-[13px] text-[#D1D1D6] leading-snug"
                       >
                         {item}
                       </li>
@@ -107,8 +107,8 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
                 </div>
               ) : (
                 project.contributionNote && (
-                  <div className="mb-5 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-xs text-[#D1D1D6]">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#6E6E73] block mb-1.5">
+                  <div className="mb-5 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-sm text-[#D1D1D6]">
+                    <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#6E6E73] block mb-1.5">
                       Project Contribution
                     </span>
                     <p className="leading-relaxed">{project.contributionNote}</p>
@@ -119,10 +119,10 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
 
             <div>
               <div className="py-3.5 border-t border-white/[0.08] mb-4">
-                <span className="text-[11px] font-mono text-[#6E6E73] block mb-1">
+                <span className="text-xs font-mono text-[#6E6E73] block mb-1">
                   Outcome & Focus
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-[#D1D1D6] leading-snug block">
+                <span className="text-sm font-medium text-[#D1D1D6] leading-snug block">
                   {project.designFocus}
                 </span>
               </div>
@@ -130,7 +130,7 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#0A84FF] hover:bg-[#409CFF] rounded-full transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#0A84FF] hover:bg-[#409CFF] rounded-full transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0"
                 >
                   <span>Read Case Study</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -200,10 +200,10 @@ export const SelectedWork: React.FC = () => {
             <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
               Selected Work
             </p>
-            <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] leading-[1.12] mb-4 [text-wrap:balance]">
+            <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.025em] text-[#F5F5F7] leading-[1.14] mb-4 [text-wrap:balance]">
               See how complex operations become clear, dependable products.
             </h2>
-            <p className="text-base sm:text-[17px] text-[#A1A1A6] font-normal leading-[1.6] max-w-[54ch]">
+            <p className="text-base text-[#A1A1A6] font-normal leading-[1.65] max-w-[54ch]">
               Explore seven production engagements across enterprise SaaS, logistics, facility operations, marketplaces, and digital storytelling—each with an interactive interface preview.
             </p>
           </EditorialReveal>

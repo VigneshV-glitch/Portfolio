@@ -22,11 +22,11 @@ export const FinalCTA: React.FC<FinalCTAProps> = () => {
             Next Step
           </p>
 
-          <h2 className="text-[clamp(2.1rem,4.5vw,3.6rem)] font-semibold tracking-[-0.035em] text-[#F5F5F7] mb-6 leading-[1.08] [text-wrap:balance]">
+          <h2 className="text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-5 leading-[1.1] [text-wrap:balance]">
             Let's build what your users need next.
           </h2>
 
-          <p className="text-base sm:text-[18px] text-[#A1A1A6] font-normal mb-10 max-w-[50ch] mx-auto leading-[1.6]">
+          <p className="text-base sm:text-lg text-[#A1A1A6] font-normal mb-10 max-w-[50ch] mx-auto leading-[1.6]">
             Have a product roadmap, a complex operational workflow, or an interface that needs sharper clarity? Let's turn it into something your team is proud to ship.
           </p>
         </EditorialReveal>

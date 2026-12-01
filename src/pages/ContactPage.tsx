@@ -35,10 +35,10 @@ export const ContactPage: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#0A84FF] mb-4">
             Get In Touch
           </p>
-          <h1 className="text-[clamp(2.1rem,4.5vw,3.5rem)] font-semibold tracking-[-0.035em] text-[#F5F5F7] mb-4 leading-[1.08]">
+          <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#F5F5F7] mb-4 leading-[1.1]">
             Let's Talk
           </h1>
-          <p className="text-base sm:text-[18px] text-[#A1A1A6] leading-relaxed max-w-[54ch]">
+          <p className="text-base sm:text-lg text-[#A1A1A6] leading-relaxed max-w-[54ch]">
             Have a complex product challenge or need experienced UX leadership for your platform? Send a message below or reach out directly.
           </p>
         </EditorialReveal>
@@ -49,11 +49,11 @@ export const ContactPage: React.FC = () => {
             <div className="editorial-surface p-6 sm:p-8 rounded-[24px] space-y-6">
               <h3 className="text-xl font-semibold text-[#F5F5F7]">Direct Communication</h3>
 
-              <div className="space-y-3.5 text-xs">
+              <div className="space-y-3.5 text-sm">
                 <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#050507]/70 border border-white/[0.08]">
                   <Mail className="w-5 h-5 text-[#0A84FF] shrink-0" />
                   <div>
-                    <span className="text-[10px] font-mono text-[#6E6E73] block uppercase">Primary Email</span>
+                    <span className="text-xs font-mono text-[#6E6E73] block uppercase">Primary Email</span>
                     <a href="mailto:vigneshv7678@gmail.com" className="text-[#F5F5F7] hover:text-[#0A84FF] font-medium transition-colors">
                       vigneshv7678@gmail.com
                     </a>
@@ -63,7 +63,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#050507]/70 border border-white/[0.08]">
                   <Clock className="w-5 h-5 text-[#0A84FF] shrink-0" />
                   <div>
-                    <span className="text-[10px] font-mono text-[#6E6E73] block uppercase">Response Time</span>
+                    <span className="text-xs font-mono text-[#6E6E73] block uppercase">Response Time</span>
                     <span className="text-[#F5F5F7]">Within 24 hours</span>
                   </div>
                 </div>
@@ -71,13 +71,13 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#050507]/70 border border-white/[0.08]">
                   <MapPin className="w-5 h-5 text-[#0A84FF] shrink-0" />
                   <div>
-                    <span className="text-[10px] font-mono text-[#6E6E73] block uppercase">Collaboration</span>
+                    <span className="text-xs font-mono text-[#6E6E73] block uppercase">Collaboration</span>
                     <span className="text-[#F5F5F7]">Remote Global</span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/[0.08] text-xs text-[#A1A1A6] leading-relaxed">
+              <div className="pt-4 border-t border-white/[0.08] text-sm text-[#A1A1A6] leading-relaxed">
                 Focused on long-term product engagements, design systems architecture, and high-impact operational UX overhauls.
               </div>
             </div>
@@ -103,7 +103,7 @@ export const ContactPage: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5 text-xs">
+              <form onSubmit={handleSubmit} className="space-y-5 text-sm">
                 <div>
                   <label className="block text-[#D1D1D6] mb-2.5 font-medium">Project Domain / Scope</label>
                   <div className="flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ export const ContactPage: React.FC = () => {
                         type="button"
                         key={pt}
                         onClick={() => setFormData({ ...formData, projectType: pt })}
-                        className={`px-3.5 py-1.5 rounded-full border text-left transition-all text-xs ${
+                        className={`px-3.5 py-1.5 rounded-full border text-left transition-all text-xs sm:text-sm ${
                           formData.projectType === pt
                             ? 'bg-[#0A84FF] text-white border-[#0A84FF] font-medium'
                             : 'bg-white/[0.04] text-[#A1A1A6] border-white/[0.1] hover:border-white/[0.2] hover:text-[#F5F5F7]'

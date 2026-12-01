@@ -8,6 +8,30 @@ export type ProjectVisualType =
   | 'logistikguru'
   | 'hms';
 
+export interface CaseStudyDecision {
+  title: string;
+  rationale: string;
+  outcome: string;
+}
+
+export interface CaseStudyUserRole {
+  role: string;
+  need: string;
+}
+
+export interface ProjectCaseStudy {
+  overview: string;
+  context: string;
+  challenge: string;
+  userNeeds: CaseStudyUserRole[];
+  constraints: string[];
+  systemApproach: string[];
+  designDecisions: CaseStudyDecision[];
+  keyFeatures: { title: string; description: string; detail: string }[];
+  impact: { title: string; desc: string }[];
+  reflection: string;
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -25,13 +49,7 @@ export interface Project {
   contributionNote?: string;
   designFocus: string;
   metrics?: { label: string; value: string }[];
-  caseStudy: {
-    overview: string;
-    challenge: string;
-    systemApproach: string[];
-    keyFeatures: { title: string; description: string; detail: string }[];
-    impact: { title: string; desc: string }[];
-  };
+  caseStudy: ProjectCaseStudy;
 }
 
 export interface Capability {
