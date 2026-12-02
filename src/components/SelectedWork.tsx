@@ -52,9 +52,8 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
   return (
     <div
       ref={cardRef}
-      className={`${
-        mobilePreviewOpen ? 'relative lg:sticky' : 'sticky'
-      } ${stickyTopClass} pb-4 sm:pb-6 lg:pb-10 last:pb-0`}
+      className={`${mobilePreviewOpen ? 'relative lg:sticky' : 'sticky'
+        } ${stickyTopClass} pb-4 sm:pb-6 lg:pb-10 last:pb-0`}
       style={{ zIndex: index + 1 }}
     >
       <motion.article

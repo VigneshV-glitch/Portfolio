@@ -43,9 +43,8 @@ export const Header: React.FC<HeaderProps> = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'py-3' : 'py-5'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'
+        }`}
     >
       {/* Progressive top-to-bottom background blur & gradient fade */}
       <div
@@ -54,9 +53,8 @@ export const Header: React.FC<HeaderProps> = () => {
       />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-24 z-0 backdrop-blur-2xl transition-opacity duration-300 [mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.9)_42%,rgba(0,0,0,0.4)_74%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.9)_42%,rgba(0,0,0,0.4)_74%,transparent_100%)] ${
-          scrolled ? 'opacity-100' : 'opacity-80'
-        }`}
+        className={`pointer-events-none absolute inset-x-0 top-0 h-24 z-0 backdrop-blur-2xl transition-opacity duration-300 [mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.9)_42%,rgba(0,0,0,0.4)_74%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.9)_42%,rgba(0,0,0,0.4)_74%,transparent_100%)] ${scrolled ? 'opacity-100' : 'opacity-80'
+          }`}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between">
@@ -93,9 +91,8 @@ export const Header: React.FC<HeaderProps> = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF] ${
-                  active ? 'text-[#F5F5F7]' : 'text-[#A1A1A6] hover:text-[#F5F5F7]'
-                }`}
+                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF] ${active ? 'text-[#F5F5F7]' : 'text-[#A1A1A6] hover:text-[#F5F5F7]'
+                  }`}
               >
                 {active && (
                   <motion.span
@@ -163,11 +160,10 @@ export const Header: React.FC<HeaderProps> = () => {
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`px-4 py-3 text-sm font-medium rounded-xl transition-colors ${
-                      active
-                        ? 'bg-white/10 text-[#F5F5F7]'
-                        : 'text-[#A1A1A6] hover:bg-white/5 hover:text-[#F5F5F7]'
-                    }`}
+                    className={`px-4 py-3 text-sm font-medium rounded-xl transition-colors ${active
+                      ? 'bg-white/10 text-[#F5F5F7]'
+                      : 'text-[#A1A1A6] hover:bg-white/5 hover:text-[#F5F5F7]'
+                      }`}
                   >
                     {link.label}
                   </Link>
